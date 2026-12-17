@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Hollow Knight</title>
+    <style>
+        header {
+            background-color: rgb(59, 15, 131);
+            color: #ffffff;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+            border: 5px solid rgb(0, 0, 0);
+        }
+        main {
+            background-color: #141c63;
+            color: #ffffff;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            border: 5px solid rgb(0, 0, 0);
+        }
+        img {
+            width: 200px;
+            height: 200px;
+        }
+        /* Estilo do Botão de Like */
+        .like-container {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        #btn-like {
+            background-color: rgb(59, 15, 131);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 24px;
+            border: 3px solid #000000;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #btn-like:hover {
+            background-color: #7b2cbf;
+            transform: scale(1.05);
+        }
+        #btn-like.curtido {
+            background-color: #2b9348;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <p>Por: Kauan e Diogo</p>
+        <p>Blog voltado a ser um tutorial Hollow Knight para leigos</p>
+    </header>
+
+    <main>
+        <img src="hollow knight.web" alt="Hollow Knight">
+        
+        <h1>Primeiros passos jogando Hollow Knight</h1>
+        <h3>Boas-vindas! Esse blog é voltado para explicar como funcionam os controles de Hollow Knight.</h3>
+        
+        <h1>🕹 Tutorial Básico – Hollow Knight</h1>
+        
+        <h2>1. Movimentação e Ações Essenciais</h2>
+        <p>Mover-se: Use as setas ou o direcional analógico para andar. Pular: Tecla Espaço (PC) ou Botão A (controle). Atacar: Clique Z / X (PC) ou Botão X / Quadrado (controle) para golpear com o ferrão. Curar (Foco): Segure Botão de Habilidade / Shift Esquerdo (PC) ou Botão B / Círculo (controle) quando tiver Alma suficiente.</p>
+        
+        <h2>2. Sistema de Alma (Soul)</h2>
+        <p>Ao atacar inimigos, você coleta Alma (medidor circular branco). Usos da Alma: Curar-se (Foco) – restaura máscaras de vida. Habilidades Especiais – como Espiral Espiritual ou Corte Descendente.</p>
+        
+        <h2>3. Habilidades Principais (adquiridas no jogo)</h2>
+        <p>Espiritual: Dispara energia à distância. Corte Descendente: Golpe poderoso para baixo no ar. Investida (Dash): Permite esquivar e alcançar plataformas. Pulo Duplo: Dá um segundo salto no ar. (Essas habilidades são desbloqueadas conforme você avança, então no início você terá apenas pulo, ataque e cura.)</p>
+        
+        <h2>4. Dicas Rápidas para Iniciantes</h2>
+        <p>Explore tudo: Quebre paredes suspeitas e volte a áreas antigas com novas habilidades. Gerencie Alma: Não gaste tudo atacando à distância; guarde para curar em lutas difíceis. Aprenda o “pogo”: Ataque para baixo em inimigos ou espinhos para ganhar impulso no ar. Descubra Bancos: Eles salvam seu progresso e recarregam o mapa.</p>
+
+        <!-- Área do Botão de Like -->
+        <div class="like-container">
+            <p>Gostou do tutorial? Deixe seu apoio!</p>
+            <button id="btn-like" onclick="curtir()">👍 Curtir (<span id="contador">0</span>)</button>
+        </div>
+    </main>
+
+    <script>
+        let likes = 0;
+        let jaCurtiu = false;
+
+        function curtir() {
+            const botao = document.getElementById("btn-like");
+            const contador = document.getElementById("contador");
+
+            if (!jaCurtiu) {
+                likes++;
+                jaCurtiu = true;
+                botao.classList.add("curtido");
+                botao.innerHTML = `❤️ Curtido (<span id="contador">${likes}</span>)`;
+            } else {
+                likes--;
+                jaCurtiu = false;
+                botao.classList.remove("curtido");
+                botao.innerHTML = `👍 Curtir (<span id="contador">${likes}</span>)`;
+            }
+        }
+    </script>
+</body>
+</html>
